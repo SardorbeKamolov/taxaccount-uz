@@ -1,0 +1,8 @@
+# Ichki ish fayllari — saytga kirmaydi
+/Tax Account Advisory logo/
+*.zip
+/sayt-malumotlari.xlsx
+/.claude/
+
+# Maxfiy sozlamalar (Telegram bot tokeni)
+/api/config.php

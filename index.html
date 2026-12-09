@@ -6,6 +6,8 @@
   <title>Tax &amp; Account Advisory — buxgalteriya, soliq va audit xizmatlari</title>
   <meta name="description" content="Tax &amp; Account Advisory — buxgalteriya hisobini yuritish, soliq maslahati, audit va MHXS hisobotlari. Sertifikatlangan mutaxassislar, 10+ yillik tajriba, 7 ta kafolat.">
   <link rel="canonical" href="https://taxaccount.uz/">
+  <link rel="alternate" hreflang="uz" href="https://taxaccount.uz/">
+  <link rel="alternate" hreflang="ru" href="https://taxaccount.uz/ru/">
   <meta name="theme-color" content="#1D2B57">
 
   <meta property="og:type" content="website">
@@ -40,6 +42,10 @@
           <li><a class="nav__link" href="#jamoa">Jamoa</a></li>
           <li><a class="nav__link" href="#aloqa">Aloqa</a></li>
         </ul>
+        <div class="lang" role="group" aria-label="Til">
+          <a class="lang__item is-active" href="./" lang="uz" hreflang="uz" aria-current="true">UZ</a>
+          <a class="lang__item" href="ru/" lang="ru" hreflang="ru">RU</a>
+        </div>
         <a class="btn btn--primary btn--sm" href="#murojaat">Konsultatsiya olish</a>
       </nav>
 
@@ -65,7 +71,7 @@
             </p>
             <div class="hero__actions" data-reveal style="--d:.15s">
               <a class="btn btn--primary" href="#murojaat">
-                Konsultatsiya olish
+                Bepul konsultatsiya olish
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
               <a class="btn btn--ghost" href="#xizmatlar">Xizmatlar bilan tanishish</a>
@@ -192,7 +198,7 @@
         <div class="services__cta" data-reveal>
           <p>Qaysi xizmat sizga mos kelishini bilmayapsizmi? Raqamingizni qoldiring — oʻzimiz bogʻlanib, yechimni birga tanlaymiz.</p>
           <a class="btn btn--primary" href="#murojaat">
-            Konsultatsiya olish
+            Bepul konsultatsiya olish
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -208,7 +214,7 @@
           <h2>Ishimiz uchun 7&nbsp;ta kafolat beramiz</h2>
           <p class="lead">Vaʼdalarimiz ogʻzaki emas — har biri shartnomada yozma ravishda mustahkamlanadi.</p>
           <a class="btn btn--light" href="#murojaat">
-            Konsultatsiya olish
+            Bepul konsultatsiya olish
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -290,6 +296,7 @@
               <div>
                 <h3>Auditor</h3>
                 <p>Malaka sertifikatiga ega auditor moliyaviy hisobotlaringiz ishonchliligini mustaqil baholaydi.</p>
+                <p class="cred__meta">Sertifikat № 000711, 01.08.2024</p>
               </div>
             </article>
 
@@ -337,7 +344,10 @@
           <div class="lead-panel__form">
             <!-- Forma api/lead.php ga yuboriladi (sozlash: api/config.sample.php) -->
             <form class="form" id="lead-form" action="api/lead.php" method="post" novalidate>
-              <p class="form__title">Murojaat qoldirish</p>
+              <div class="form__head">
+                <p class="form__title">Murojaat qoldirish</p>
+                <p class="form__badge">Birinchi konsultatsiya — bepul</p>
+              </div>
 
               <div class="form__row">
                 <div class="field">
@@ -400,35 +410,32 @@
         </div>
 
         <div class="direct" data-reveal>
-          <div class="direct__head">
-            <h3>Yoki oʻzingiz bogʻlaning</h3>
-            <p>Qoʻngʻiroq qiling yoki Telegram orqali yozing — savolingizga javob beramiz.</p>
-          </div>
+          <h3 class="direct__title">Aloqa maʼlumotlari</h3>
 
-          <div>
+          <div class="info">
             <p class="contact__label">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.5a11 11 0 0 0 6.2 6.2l1.5-2.2L20 15.5V19a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>
-              Telefon
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></svg>
+              Manzil
             </p>
-            <!-- TODO: haqiqiy telefon raqamlarini kiriting (href va matnni birga oʻzgartiring) -->
-            <ul class="contact__list">
-              <li><a href="tel:+998000000001">+998 00 000 00 01 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-              <li><a href="tel:+998000000002">+998 00 000 00 02 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-              <li><a href="tel:+998000000003">+998 00 000 00 03 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-            </ul>
+            <p class="info__text">Toshkent sh., Yunusobod tumani, Bogʻishamol koʻchasi, 105-uy</p>
+            <a class="info__link" href="https://yandex.uz/maps/10335/tashkent/?ll=69.297429%2C41.340767&amp;mode=poi&amp;poi%5Bpoint%5D=69.297153%2C41.340899&amp;poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D236075679424&amp;z=17" target="_blank" rel="noopener">Xaritada koʻrish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
 
-          <div>
+          <div class="info">
+            <p class="contact__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+              Ish vaqti
+            </p>
+            <p class="info__text">Dushanba–Juma<br>9:00–18:00</p>
+          </div>
+
+          <div class="info">
             <p class="contact__label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11.5 20l3.2-4.3L19 19l2-15z"/><path d="M9 13.2L21 4"/></svg>
-              Telegram
+              Telegram kanal
             </p>
-            <!-- TODO: haqiqiy Telegram manzillarini kiriting: href="https://t.me/USERNAME" va matn "@USERNAME" -->
-            <ul class="contact__list">
-              <li><a href="#aloqa">@telegram_1 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-              <li><a href="#aloqa">@telegram_2 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-              <li><a href="#aloqa">@telegram_3 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-            </ul>
+            <p class="info__text">Soliq va buxgalteriya yangiliklari</p>
+            <a class="info__link" href="https://t.me/tax_account" target="_blank" rel="noopener">@tax_account <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -447,7 +454,9 @@
         <a href="#kafolatlar">Kafolatlar</a>
         <a href="#jamoa">Jamoa</a>
         <a href="#aloqa">Aloqa</a>
+        <a href="https://t.me/tax_account" target="_blank" rel="noopener">Telegram kanal</a>
       </nav>
+      <p class="footer__req">«TAX AND ACCOUNT ADVISORY» MChJ <span>·</span> STIR: 313399438 <span>·</span> Toshkent sh., Yunusobod tumani, Bogʻishamol koʻchasi, 105-uy</p>
       <p class="footer__copy">© <span id="year">2026</span> Tax &amp; Account Advisory · taxaccount.uz. Barcha huquqlar himoyalangan.</p>
     </div>
   </footer>

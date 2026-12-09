@@ -52,6 +52,7 @@ $name    = field($data, 'name', 80);
 $phone   = preg_replace('/\D/', '', field($data, 'phone', 30)) ?? '';
 $service = field($data, 'service', 120);
 $message = field($data, 'message', 1500);
+$lang    = field($data, 'lang', 2) === 'ru' ? 'ruscha' : 'oʻzbekcha';
 
 if (mb_strlen($name) < 2 || strlen($phone) < 9 || strlen($phone) > 15) {
     respond(422, ['ok' => false, 'error' => 'invalid']);
@@ -81,6 +82,7 @@ $text = "<b>Saytdan yangi murojaat</b>\n\n"
     . "<b>Telefon:</b> +" . $esc($phone) . "\n"
     . "<b>Xizmat:</b> " . ($service !== '' ? $esc($service) : 'koʻrsatilmagan') . "\n"
     . ($message !== '' ? "<b>Murojaat:</b>\n" . $esc($message) . "\n" : '')
+    . "<b>Sayt tili:</b> " . $lang . "\n"
     . "\n" . date('d.m.Y H:i') . ' · taxaccount.uz';
 
 $ch = curl_init('https://api.telegram.org/bot' . $config['bot_token'] . '/sendMessage');

@@ -1,6 +1,24 @@
 (function () {
   'use strict';
 
+  /* ---------- Til boʻyicha matnlar ---------- */
+  var TEXTS = {
+    uz: {
+      menuOpen: 'Menyuni ochish',
+      menuClose: 'Menyuni yopish',
+      sending: 'Yuborilmoqda…',
+      failed: 'Murojaatni yuborib boʻlmadi. Iltimos, birozdan soʻng qayta urinib koʻring.'
+    },
+    ru: {
+      menuOpen: 'Открыть меню',
+      menuClose: 'Закрыть меню',
+      sending: 'Отправка…',
+      failed: 'Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз чуть позже.'
+    }
+  };
+  var lang = document.documentElement.lang === 'ru' ? 'ru' : 'uz';
+  var t = TEXTS[lang];
+
   var header = document.querySelector('.header');
   var nav = document.getElementById('nav');
   var burger = document.querySelector('.burger');
@@ -16,7 +34,7 @@
   function setMenu(open) {
     nav.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Menyuni yopish' : 'Menyuni ochish');
+    burger.setAttribute('aria-label', open ? t.menuClose : t.menuOpen);
   }
   burger.addEventListener('click', function () {
     setMenu(burger.getAttribute('aria-expanded') !== 'true');
@@ -140,7 +158,7 @@
     }
     function setBusy(busy) {
       submitBtn.disabled = busy;
-      submitLabel.textContent = busy ? 'Yuborilmoqda…' : submitText;
+      submitLabel.textContent = busy ? t.sending : submitText;
     }
     function showForm() {
       form.hidden = false;
@@ -171,6 +189,7 @@
         service: serviceSelect.value,
         message: form.elements.message.value.trim(),
         website: form.elements.website.value,
+        lang: lang,
         page: location.pathname
       };
 
@@ -192,7 +211,7 @@
           doneBox.focus();
         })
         .catch(function () {
-          showStatus('Murojaatni yuborib boʻlmadi. Iltimos, birozdan soʻng qayta urinib koʻring yoki quyidagi telefon raqamlariga qoʻngʻiroq qiling.');
+          showStatus(t.failed);
         })
         .then(function () { setBusy(false); });
     });

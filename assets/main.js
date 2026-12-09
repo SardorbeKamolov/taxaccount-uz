@@ -7,13 +7,13 @@
       menuOpen: 'Menyuni ochish',
       menuClose: 'Menyuni yopish',
       sending: 'Yuborilmoqda…',
-      failed: 'Murojaatni yuborib boʻlmadi. Iltimos, birozdan soʻng qayta urinib koʻring.'
+      failed: 'Murojaatni yuborib boʻlmadi. Iltimos, birozdan soʻng qayta urinib koʻring yoki quyidagi telefon raqamlariga qoʻngʻiroq qiling.'
     },
     ru: {
       menuOpen: 'Открыть меню',
       menuClose: 'Закрыть меню',
       sending: 'Отправка…',
-      failed: 'Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз чуть позже.'
+      failed: 'Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз чуть позже или позвоните по номерам ниже.'
     }
   };
   var lang = document.documentElement.lang === 'ru' ? 'ru' : 'uz';
@@ -216,6 +216,48 @@
         .then(function () { setBusy(false); });
     });
   }
+
+  /* ---------- Sertifikatlarni kattalashtirish ---------- */
+  var lightbox = document.getElementById('lightbox');
+  if (lightbox && typeof lightbox.showModal === 'function') {
+    var lbImg = document.getElementById('lightbox-img');
+    var lbCap = document.getElementById('lightbox-cap');
+
+    document.querySelectorAll('[data-cert]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        var title = link.querySelector('.cert__title');
+        var who = link.querySelector('.cert__who');
+        var caption = link.getAttribute('data-cert-title') ||
+          (title ? title.textContent : '') + (who ? ' — ' + who.textContent : '');
+        lbImg.src = link.getAttribute('href');
+        lbImg.alt = caption;
+        lbCap.textContent = caption;
+        lightbox.showModal();
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', function () { lightbox.close(); });
+    // Rasm tashqarisiga bosilsa yopiladi
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', function () { lbImg.removeAttribute('src'); });
+  }
+
+  /* ---------- Xodim rezyumesi ---------- */
+  document.querySelectorAll('[data-resume]').forEach(function (btn) {
+    var dialog = document.getElementById(btn.getAttribute('data-resume'));
+    if (!dialog || typeof dialog.showModal !== 'function') { btn.hidden = true; return; }
+    btn.addEventListener('click', function () { dialog.showModal(); });
+  });
+  document.querySelectorAll('dialog.resume').forEach(function (dialog) {
+    dialog.querySelector('[data-resume-close]').addEventListener('click', function () { dialog.close(); });
+    // Oyna tashqarisiga bosilsa yopiladi
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  });
 
   /* ---------- Footer yili ---------- */
   var year = document.getElementById('year');

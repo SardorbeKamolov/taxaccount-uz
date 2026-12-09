@@ -1,7 +1,9 @@
 # Ichki ish fayllari — saytga kirmaydi
 /Tax Account Advisory logo/
 *.zip
-/sayt-malumotlari.xlsx
+*.xlsx
+# Sertifikatlarning asl nusxalari (raqam va QR kodlari bilan) — hech qachon saytga chiqmaydi
+/Sertifikat/
 /.claude/
 
 # Maxfiy sozlamalar (Telegram bot tokeni)

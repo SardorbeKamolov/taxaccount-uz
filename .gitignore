@@ -8,3 +8,6 @@
 
 # Maxfiy sozlamalar (Telegram bot tokeni)
 /api/config.php
+
+# Faqat kompyuterdagi namuna sahifalar
+/namuna-*.html
